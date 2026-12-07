@@ -1,4 +1,3 @@
-
 package eu.kanade.tachiyomi.extension.pt.rebmanga
 
 import eu.kanade.tachiyomi.source.model.FilterList
@@ -24,11 +23,9 @@ import org.jsoup.Jsoup
 @Source
 abstract class ReBManga : KeiSource() {
 
-    override suspend fun getPopularMangaList(page: Int): MangasPage =
-        MangasPage(emptyList(), false)
+    override suspend fun getPopularMangaList(page: Int): MangasPage = MangasPage(emptyList(), false)
 
-    override suspend fun getLatestMangaList(page: Int): MangasPage =
-        MangasPage(emptyList(), false)
+    override suspend fun getLatestMangaList(page: Int): MangasPage = MangasPage(emptyList(), false)
 
     override suspend fun getSearchMangaList(
         page: Int,
