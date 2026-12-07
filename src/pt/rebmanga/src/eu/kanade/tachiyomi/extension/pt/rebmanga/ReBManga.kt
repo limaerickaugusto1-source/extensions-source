@@ -1,4 +1,3 @@
-
 package eu.kanade.tachiyomi.extension.pt.rebmanga
 
 import eu.kanade.tachiyomi.source.model.FilterList
@@ -24,11 +23,9 @@ import org.jsoup.Jsoup
 @Source
 abstract class ReBManga : KeiSource() {
 
-    override suspend fun getPopularMangaList(page: Int): MangasPage =
-        MangasPage(emptyList(), false)
+    override suspend fun getPopularMangaList(page: Int): MangasPage = MangasPage(emptyList(), false)
 
-    override suspend fun getLatestMangaList(page: Int): MangasPage =
-        MangasPage(emptyList(), false)
+    override suspend fun getLatestMangaList(page: Int): MangasPage = MangasPage(emptyList(), false)
 
     override suspend fun getSearchMangaList(
         page: Int,
@@ -62,17 +59,16 @@ abstract class ReBManga : KeiSource() {
             Fetch.DOCUMENT,
         ).asJsoup()
 
-        fun parseChapters(doc: org.jsoup.nodes.Document): List<SChapter> =
-            doc.select(".chapters-list article.chapter-item").mapNotNull { element ->
-                val link = element.selectFirst("a.chapter-link")
-                    ?: return@mapNotNull null
+        fun parseChapters(doc: org.jsoup.nodes.Document): List<SChapter> = doc.select(".chapters-list article.chapter-item").mapNotNull { element ->
+            val link = element.selectFirst("a.chapter-link")
+                ?: return@mapNotNull null
 
-                SChapter.create().apply {
-                    url = link.absUrl("href").removePrefix(baseUrl)
-                    name = element.selectFirst("h3.chapter-title")?.text()
-                        ?: link.text()
-                }
+            SChapter.create().apply {
+                url = link.absUrl("href").removePrefix(baseUrl)
+                name = element.selectFirst("h3.chapter-title")?.text()
+                    ?: link.text()
             }
+        }
 
         val chapterList = parseChapters(document).toMutableList()
         val knownUrls = chapterList.map { it.url }.toMutableSet()
